@@ -92,6 +92,8 @@ def _greedy_lb(adj, mask):
             if d < bd:
                 bd = d
                 bv = v
+                if bd == 0:
+                    break  # an isolated vertex is always taken
         cnt += 1
         mask &= ~(adj[bv] | (1 << bv))
     return cnt
